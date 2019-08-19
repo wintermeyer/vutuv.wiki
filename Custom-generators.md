@@ -1,14 +1,15 @@
-We are using custom templates for context and schema generation, using the Phoenix generators.
-This wiki page is a guide to how to use the generators with these templates.
+When creating new contexts, schemas or html files, we recommend using the Phoenix generators,
+[phx.gen.context](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Context.html),
+[phx.gen.schema](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Schema.html) and
+[phx.gen.html](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Html.html).
 
-For more information about the Phoenix generators, see the documentation for
-[phx.gen.context](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Context.html) and
-[phx.gen.schema](https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Gen.Schema.html).
+We are using custom templates with these generators, and this wiki page is a guide to
+using the generators with these templates.
 
 ## Overview
 
-The custom templates add typespecs to the context and schema modules, and they also replace
-the 'bang' get functions with get functions that return nil instead of raising.
+The custom templates add typespecs to the context and schema modules, and they also
+make several changes to the test cases.
 
 After running the generator, you will need to make some small edits to the generated files.
 The main change is to update the schema module type, replacing `any` with the correct type.
@@ -16,20 +17,16 @@ The main change is to update the schema module type, replacing `any` with the co
 ## Example
 
 This example uses the following shell command, which you need to run in the root directory of the project,
-to generate a `Socials` context module and a `posts` table.
+to generate a `Publications` context module, a `posts` table and `post*` html files.
 
 ```bash
-mix phx.gen.context Socials Post posts body title page_info_cache visibility_level published_at:utc_datetime user_id:references:users
+mix phx.gen.html Publications Post posts body title page_info_cache visibility_level published_at:utc_datetime user_id:references:users
 ```
-
-In this command, Socials is the name of the context module, Post is the name of the schema module,
-posts is the name of the database table, and the other arguments are database fields (the type of each field
-is string by default).
 
 After running the above command, you will need to edit the generated files
 (this example involves more editing because we have added the user association).
 
-In the Vutuv.Socials module (lib/vutuv/socials.ex), change:
+In the Vutuv.Publications module (lib/vutuv/socials.ex), change:
 
 ```elixir
   alias Vutuv.Repo
@@ -42,12 +39,12 @@ In the Vutuv.Socials module (lib/vutuv/socials.ex), change:
 to:
 
 ```elixir
-  alias Vutuv.{Repo, Socials.Post}
+  alias Vutuv.{Publications.Post, Repo}
 
   @type changeset_error :: {:error, Ecto.Changeset.t()}
 ```
 
-In the Vutuv.Socials.Post module (lib/vutuv/socials/post.ex), change:
+In the Vutuv.Publications.Post module (lib/vutuv/publications/post.ex), change:
 
 ```elixir
   @type t :: %__MODULE__{
@@ -84,4 +81,6 @@ Also, replace `field :user_id, :id` with `belongs_to :user, User` in the schema 
 Then run `mix format` and `mix test`.
 
 In this case, because we have added the user association, we need to make further edits to the
-`lib/vutuv/socials.ex` and `test/vutuv/socials/socials_test.exs` files.
+`lib/vutuv/publications.ex` and `test/vutuv/socials/publications_test.exs` files. These changes
+involve adding a `user` argument to the `list_posts`, `get_post!` and `create_post` functions -
+see the files mentioned above for details.
