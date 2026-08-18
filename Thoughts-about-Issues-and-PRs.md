@@ -21,8 +21,8 @@ Stefan Wintermeyer <sw@wintermeyer-consulting.de>
 
 I am always happy to discuss ideas.
 
-It breaks my heart to close an issue or PR. Especially if it was created by people I 
-like. Let me repeat: This is not me being harsh, it is how I stay sane.
+**It breaks my heart to close an issue or PR. Especially if it was created by people I 
+like. Let me repeat: This is not me being harsh, it is how I stay sane.**
 
 PS: A clear, easy-to-read subject line is gold. German is fine too, for issues, PRs and
 email alike.
