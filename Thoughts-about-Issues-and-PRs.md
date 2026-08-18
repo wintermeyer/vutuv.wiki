@@ -17,7 +17,9 @@ yourself in my shoes before opening the next five.
 
 I know it's a fine line between "one problem per issue" and "don't flood the
 queue". When you are unsure, don't hesitate to write me an email first:
-sw@wintermeyer-consulting.de. I am always happy to discuss ideas. 
+Stefan Wintermeyer <sw@wintermeyer-consulting.de>
+
+I am always happy to discuss ideas. 
 
 PS: A clear, easy-to-read subject line is gold. German is fine too, for issues, PRs and
 email alike.
