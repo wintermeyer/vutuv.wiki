@@ -1,7 +1,7 @@
 Some days not a single new issue or PR comes in. Other days I drown in both,
 and that is stressful.
 
-Write issues and PRs so I understand them on first read. The smaller the
+Please do write issues and PRs so I understand them on first read. The smaller the
 footprint, the faster I can act. Don't put a million things into one issue/PR.
 Less is more. Best case: I hand the issue to a coding agent and never look at
 it again.
