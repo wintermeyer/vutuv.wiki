@@ -1,4 +1,5 @@
 This wiki is mainly for developers.
 
-- [Thoughts about JavaScript](https://github.com/vutuv/vutuv/wiki/Thoughts-about-JavaScript)
-- [JSON API](https://github.com/vutuv/vutuv/wiki/JSON-API)
+- [Proofreading a translation](https://github.com/wintermeyer/vutuv/wiki/Proofreading-a-translation)
+- [Thoughts about JavaScript](https://github.com/wintermeyer/vutuv/wiki/Thoughts-about-JavaScript)
+- [JSON API](https://github.com/wintermeyer/vutuv/wiki/JSON-API)
